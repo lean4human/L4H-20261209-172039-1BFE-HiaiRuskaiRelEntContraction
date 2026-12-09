@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Phi\\colon M_d(\\mathbb C)\\to M_e(\\mathbb C)$ be a completely positive trace-preserving map.",
+      "id": "channel",
+      "lean_fragment": "def hiaiRuskaiIsChannel {d e : ℕ}\n    (Φ : HiaiRuskaiMatrix d →ₗ[ℂ] HiaiRuskaiMatrix e) : Prop :=\n  (∀ X, (Φ X).trace = X.trace) ∧\n    ∀ (k : ℕ) (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ),\n      X.PosSemidef →\n        Matrix.PosSemidef (fun (a b : Fin k × Fin e) =>\n          Φ (fun i j => X (a.1, i) (b.1, j)) a.2 b.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal D_d$ be the set of positive definite matrices of trace one in $M_d(\\mathbb C)$.",
+      "id": "states",
+      "lean_fragment": "  sSup (insert 0 {r : ℝ | ∃ ρ γ : HiaiRuskaiMatrix d,\n    ρ.PosDef ∧ γ.PosDef ∧ ρ.trace = 1 ∧ γ.trace = 1 ∧ ρ ≠ γ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(\\rho,\\gamma)=\\operatorname{Tr}\\bigl[\\rho(\\log\\rho-\\log\\gamma)\\bigr],",
+      "id": "entropy",
+      "lean_fragment": "noncomputable def hiaiRuskaiEntropy (d : ℕ) (ρ γ : HiaiRuskaiMatrix d) : ℝ :=\n  (ρ * (cfc Real.log ρ - cfc Real.log γ)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(\\rho,\\gamma)=H(\\rho,\\gamma)+H(\\gamma,\\rho).",
+      "id": "symmetrization",
+      "lean_fragment": "          hiaiRuskaiContraction\n            (fun n ρ γ => hiaiRuskaiEntropy n ρ γ + hiaiRuskaiEntropy n γ ρ) Φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\eta_D(\\Phi)=\\sup_{\\substack{\\rho,\\gamma\\in\\mathcal D_d\\\\ \\rho\\ne\\gamma}}\n\\frac{D(\\Phi(\\rho),\\Phi(\\gamma))}{D(\\rho,\\gamma)}.\n$$",
+      "id": "coefficient",
+      "lean_fragment": "noncomputable def hiaiRuskaiContraction {d e : ℕ}\n    (D : (n : ℕ) → HiaiRuskaiMatrix n → HiaiRuskaiMatrix n → ℝ)\n    (Φ : HiaiRuskaiMatrix d →ₗ[ℂ] HiaiRuskaiMatrix e) : ℝ :=\n  sSup (insert 0 {r : ℝ | ∃ ρ γ : HiaiRuskaiMatrix d,\n    ρ.PosDef ∧ γ.PosDef ∧ ρ.trace = 1 ∧ γ.trace = 1 ∧ ρ ≠ γ ∧\n      r = D e (Φ ρ) (Φ γ) / D d ρ γ})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive definite inputs, both outputs have the common support $\\operatorname{supp}\\Phi(I_d)$. Evaluate their logarithms on that support with the natural logarithm. Equivalently, the spectral logarithm can be set to zero on the common kernel before computing the trace.",
+      "id": "output-support",
+      "lean_fragment": "/-- Relative entropy on positive definite pairs or pairs of common support.\n    The spectral logarithm takes the value zero on the kernel via Real.log. -/\nnoncomputable def hiaiRuskaiEntropy (d : ℕ) (ρ γ : HiaiRuskaiMatrix d) : ℝ :=\n  (ρ * (cfc Real.log ρ - cfc Real.log γ)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are taken to be zero in input dimension $d=1$, where there are no distinct input states.",
+      "id": "dimension-one",
+      "lean_fragment": "  sSup (insert 0 {r : ℝ | ∃ ρ γ : HiaiRuskaiMatrix d,\n    ρ.PosDef ∧ γ.PosDef ∧ ρ.trace = 1 ∧ γ.trace = 1 ∧ ρ ≠ γ ∧\n      r = D e (Φ ρ) (Φ γ) / D d ρ γ})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\n\\eta_H(\\Phi)=\\eta_S(\\Phi)\n$$\nhold for every such $\\Phi$ in all finite input and output dimensions?",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d e : ℕ), 0 < d → 0 < e →\n    ∀ Φ : HiaiRuskaiMatrix d →ₗ[ℂ] HiaiRuskaiMatrix e,\n      hiaiRuskaiIsChannel Φ →\n        hiaiRuskaiContraction hiaiRuskaiEntropy Φ =\n          hiaiRuskaiContraction\n            (fun n ρ γ => hiaiRuskaiEntropy n ρ γ + hiaiRuskaiEntropy n γ ρ) Φ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93ad262125b77113847988dc8567f6e9133061e9",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the universal equality for arbitrary finite positive matrix sizes and completely positive trace-preserving linear maps, using full-rank input states and spectral logarithms on the common output support.",
+      "credit": "Fumio Hiai and Mary Beth Ruskai posed the general question in §7.1. Their Eq. (16) bounds the symmetrized coefficient by the standard one, and Theorem 7.1 identifies the symmetrized coefficient with the BKM Riemannian coefficient. Section 5.2 credits Ref. [9, Theorem 1] for the purely classical case, and Theorem 6.1 covers unital qubit channels.",
+      "motivation": "The equality would identify the sharp data-processing coefficient for standard quantum relative entropy with that of its symmetric form and hence with the Bogoliubov–Kubo–Mori Riemannian coefficient.",
+      "statement": "Let $\\Phi\\colon M_d(\\mathbb C)\\to M_e(\\mathbb C)$ be a completely positive trace-preserving map. Let $\\mathcal D_d$ be the set of positive definite matrices of trace one in $M_d(\\mathbb C)$. Define the standard quantum relative entropy and its symmetrization by\n$$\nH(\\rho,\\gamma)=\\operatorname{Tr}\\bigl[\\rho(\\log\\rho-\\log\\gamma)\\bigr],\n\\qquad\nS(\\rho,\\gamma)=H(\\rho,\\gamma)+H(\\gamma,\\rho).\n$$\nFor $D=H$ or $D=S$, define\n$$\n\\eta_D(\\Phi)=\\sup_{\\substack{\\rho,\\gamma\\in\\mathcal D_d\\\\ \\rho\\ne\\gamma}}\n\\frac{D(\\Phi(\\rho),\\Phi(\\gamma))}{D(\\rho,\\gamma)}.\n$$\nDoes\n$$\n\\eta_H(\\Phi)=\\eta_S(\\Phi)\n$$\nhold for every such $\\Phi$ in all finite input and output dimensions?",
+      "title": "Hiai–Ruskai’s contraction coefficient question for quantum relative entropy and its symmetrization"
+    },
+    "zh": {
+      "contribution": "形式化目标陈述任意正的有限输入与输出维数上完全正且保迹的复线性信道的系数等式。两个上确界都使用相异的满秩迹一输入，并在公共输出支撑上计算相对熵。",
+      "credit": "Fumio Hiai 与 Mary Beth Ruskai 在第 7.1 节提出一般问题。式 (16) 给出对称系数不超过标准系数，定理 7.1 给出对称系数等于 BKM 黎曼系数。第 5.2 节将纯经典信道的情形归于参考文献 [9, Theorem 1]，定理 6.1 覆盖保幺量子比特信道。",
+      "motivation": "若等式成立，标准量子相对熵与其对称化具有同一最优数据处理收缩系数。由定理 7.1，该系数也就是 Bogoliubov–Kubo–Mori 黎曼度量的收缩系数。",
+      "statement": "设 $\\Phi\\colon M_d(\\mathbb C)\\to M_e(\\mathbb C)$ 为完全正且保迹的映射。记 $\\mathcal D_d$ 为 $M_d(\\mathbb C)$ 中迹为一的正定矩阵集合。定义标准量子相对熵及其对称化\n$$\nH(\\rho,\\gamma)=\\operatorname{Tr}\\bigl[\\rho(\\log\\rho-\\log\\gamma)\\bigr],\n\\qquad\nS(\\rho,\\gamma)=H(\\rho,\\gamma)+H(\\gamma,\\rho).\n$$\n对 $D=H$ 或 $D=S$，定义\n$$\n\\eta_D(\\Phi)=\\sup_{\\substack{\\rho,\\gamma\\in\\mathcal D_d\\\\ \\rho\\ne\\gamma}}\n\\frac{D(\\Phi(\\rho),\\Phi(\\gamma))}{D(\\rho,\\gamma)}.\n$$\n对任意有限输入维数和输出维数下的每个此类信道 $\\Phi$，是否都有\n$$\n\\eta_H(\\Phi)=\\eta_S(\\Phi)\n$$\n成立？",
+      "title": "Hiai–Ruskai 关于量子相对熵及其对称化的收缩系数等式问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172039-1BFE-HiaiRuskaiRelEntContraction",
+  "review_scope": {
+    "boundary_cases": "Dimension one has no distinct input states and the explicit insertion of zero gives both coefficients value zero. A scalar output algebra produces identical image states. For other singular outputs, the common support compression preserves the trace-log value.",
+    "correspondence": {
+      "conclusion": "The target asserts equality of the two coefficients for every such map. Proof submission uses wishpool_solution for the equality and wishpool_disproof for its negation.",
+      "correspondence": "Lean represents the matrix algebras with Fin indices, the trace-log divergence with cfc Real.log and the two suprema with hiaiRuskaiContraction. Positive-trace scaling preserves the ratios of Eq. (1), which gives the trace-one presentation used in §7.1.",
+      "definitions": "The coefficient is the supremum over ordered distinct positive definite trace-one inputs of the output-to-input ratio for the chosen divergence. The choices are the standard trace-log divergence H and its symmetrization S(ρ,γ) = H(ρ,γ) + H(γ,ρ).",
+      "hypotheses": "The dimensions d and e are positive and independent. The map is complex-linear, trace-preserving on every input and positive on every finite matrix amplification. The outputs from positive definite states have the common support of Φ(I_d).",
+      "reviewer": "site-review-ZgrkRRUqKPfIoaRTP6W8QruBBx9rz18-d9JlasA4oBk",
+      "scope": "The statement records the question as open in the fixed source version. Theorem 7.1 identifies the symmetric coefficient with the BKM metric coefficient and Eq. (16) gives the known direction. Conjecture 6.3 on non-unital CQ qubit channels has its own target and identifier.",
+      "source_statement": "The final paragraph of §7.1, p. 21 of arXiv:1508.03551v1 asks whether the standard relative entropy coefficient in Eq. (1) equals its symmetric counterpart for all CPT maps. Section 1, p. 4 gives the equivalent formulation using the BKM metric coefficient."
+    },
+    "dependencies": "The mathematical correspondence uses the spectral theorem on finite Hermitian matrices, trace cyclicity and linearity, positive homogeneity of the two divergences, the common support property, and the nonnegativity and data-processing bounds in §2.3. The frozen target imports Mathlib.",
+    "domains": "The maps are between finite full complex matrix algebras. Input states are positive definite and have trace one, while output states may be singular. Complete positivity quantifies over block sizes without fixing the input and output dimensions to be the same.",
+    "nonvacuity": "Identity channels and normalized trace preparation channels satisfy the channel premises. For d at least two, the uniform diagonal state and a small trace-preserving diagonal perturbation are distinct positive definite states. Their denominators are strictly positive.",
+    "preparer": "site-publication-93ad262125b77113847988dc8567f6e9133061e9",
+    "reviewer": "site-review-ZgrkRRUqKPfIoaRTP6W8QruBBx9rz18-d9JlasA4oBk",
+    "source_sha256": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc",
+    "target_digest": "fdc088afa4417691051f311b65988f793df4ce669297ba6496cd2238fd4183b1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai",
+      "Mary Beth Ruskai"
+    ],
+    "locator": "arXiv:1508.03551v1, §7.1, final paragraph, printed and PDF p. 21. See also §1, final paragraph, p. 4, and Eq. (1), p. 2.",
+    "path": "README.md",
+    "prior_credit": "Hiai and Ruskai give the inequality from the symmetrized to the standard relative entropy coefficient in Eq. (16) and §7.1. Their Theorem 7.1 identifies the symmetrized coefficient with the Bogoliubov–Kubo–Mori metric coefficient for every CPT map. Section 5.2 records equality for purely classical channels, and Theorem 6.1 gives equality for unital qubit channels. Section 7.1 leaves the general equality open in this version.",
+    "revision": "93ad262125b77113847988dc8567f6e9133061e9",
+    "sha256": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc"
+  },
+  "source_digest": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc",
+  "sources": {
+    "README.md": {
+      "sha256": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\nabbrev HiaiRuskaiMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\n/-- Positivity of each blockwise amplification, together with trace preservation. -/\ndef hiaiRuskaiIsChannel {d e : ℕ}\n    (Φ : HiaiRuskaiMatrix d →ₗ[ℂ] HiaiRuskaiMatrix e) : Prop :=\n  (∀ X, (Φ X).trace = X.trace) ∧\n    ∀ (k : ℕ) (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ),\n      X.PosSemidef →\n        Matrix.PosSemidef (fun (a b : Fin k × Fin e) =>\n          Φ (fun i j => X (a.1, i) (b.1, j)) a.2 b.2)\n\n/-- Relative entropy on positive definite pairs or pairs of common support.\n    The spectral logarithm takes the value zero on the kernel via Real.log. -/\nnoncomputable def hiaiRuskaiEntropy (d : ℕ) (ρ γ : HiaiRuskaiMatrix d) : ℝ :=\n  (ρ * (cfc Real.log ρ - cfc Real.log γ)).trace.re\n\n/-- Supremum over distinct full-rank density matrices, with zero for an empty ratio set. -/\nnoncomputable def hiaiRuskaiContraction {d e : ℕ}\n    (D : (n : ℕ) → HiaiRuskaiMatrix n → HiaiRuskaiMatrix n → ℝ)\n    (Φ : HiaiRuskaiMatrix d →ₗ[ℂ] HiaiRuskaiMatrix e) : ℝ :=\n  sSup (insert 0 {r : ℝ | ∃ ρ γ : HiaiRuskaiMatrix d,\n    ρ.PosDef ∧ γ.PosDef ∧ ρ.trace = 1 ∧ γ.trace = 1 ∧ ρ ≠ γ ∧\n      r = D e (Φ ρ) (Φ γ) / D d ρ γ})\n\n/-- Hiai and Ruskai's equality question in arXiv:1508.03551v1, §7.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d e : ℕ), 0 < d → 0 < e →\n    ∀ Φ : HiaiRuskaiMatrix d →ₗ[ℂ] HiaiRuskaiMatrix e,\n      hiaiRuskaiIsChannel Φ →\n        hiaiRuskaiContraction hiaiRuskaiEntropy Φ =\n          hiaiRuskaiContraction\n            (fun n ρ γ => hiaiRuskaiEntropy n ρ γ + hiaiRuskaiEntropy n γ ρ) Φ\n",
+    "state": "preparing",
+    "target_digest": "fdc088afa4417691051f311b65988f793df4ce669297ba6496cd2238fd4183b1"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "若等式成立，标准量子相对熵与其对称散度具有同一最优收缩系数。由定理 7.1，该系数也等于 Bogoliubov–Kubo–Mori 度量的收缩系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one has no distinct input states and the explicit insertion of zero gives both coefficients value zero. A scalar output algebra produces identical image states. For other singular outputs, the common support compression preserves the trace-log value.",
+        "correspondence": {
+          "conclusion": "The target asserts equality of the two coefficients for every such map. Proof submission uses wishpool_solution for the equality and wishpool_disproof for its negation.",
+          "correspondence": "Lean represents the matrix algebras with Fin indices, the trace-log divergence with cfc Real.log and the two suprema with hiaiRuskaiContraction. Positive-trace scaling preserves the ratios of Eq. (1), which gives the trace-one presentation used in §7.1.",
+          "definitions": "The coefficient is the supremum over ordered distinct positive definite trace-one inputs of the output-to-input ratio for the chosen divergence. The choices are the standard trace-log divergence H and its symmetrization S(ρ,γ) = H(ρ,γ) + H(γ,ρ).",
+          "hypotheses": "The dimensions d and e are positive and independent. The map is complex-linear, trace-preserving on every input and positive on every finite matrix amplification. The outputs from positive definite states have the common support of Φ(I_d).",
+          "reviewer": "site-review-ZgrkRRUqKPfIoaRTP6W8QruBBx9rz18-d9JlasA4oBk",
+          "scope": "The statement records the question as open in the fixed source version. Theorem 7.1 identifies the symmetric coefficient with the BKM metric coefficient and Eq. (16) gives the known direction. Conjecture 6.3 on non-unital CQ qubit channels has its own target and identifier.",
+          "source_statement": "The final paragraph of §7.1, p. 21 of arXiv:1508.03551v1 asks whether the standard relative entropy coefficient in Eq. (1) equals its symmetric counterpart for all CPT maps. Section 1, p. 4 gives the equivalent formulation using the BKM metric coefficient."
+        },
+        "dependencies": "The mathematical correspondence uses the spectral theorem on finite Hermitian matrices, trace cyclicity and linearity, positive homogeneity of the two divergences, the common support property, and the nonnegativity and data-processing bounds in §2.3. The frozen target imports Mathlib.",
+        "domains": "The maps are between finite full complex matrix algebras. Input states are positive definite and have trace one, while output states may be singular. Complete positivity quantifies over block sizes without fixing the input and output dimensions to be the same.",
+        "evidence": {
+          "audit_sha256": "91f74abfafb5d39a57ea0e47d7fa5ca18e1c6d79d9e95569cd00888d35108754",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe33035b2ef569e0acf760cfe9656050593554316c0583573020f657c99fde94"
+        },
+        "nonvacuity": "Identity channels and normalized trace preparation channels satisfy the channel premises. For d at least two, the uniform diagonal state and a small trace-preserving diagonal perturbation are distinct positive definite states. Their denominators are strictly positive.",
+        "preparer": "site-publication-93ad262125b77113847988dc8567f6e9133061e9",
+        "reviewer": "site-review-ZgrkRRUqKPfIoaRTP6W8QruBBx9rz18-d9JlasA4oBk",
+        "source_sha256": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc",
+        "target_digest": "fdc088afa4417691051f311b65988f793df4ce669297ba6496cd2238fd4183b1"
+      },
       "source": {
         "authors": [
           "Fumio Hiai",
@@ -35,7 +59,7 @@
         "revision": "93ad262125b77113847988dc8567f6e9133061e9",
         "sha256": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fdc088afa4417691051f311b65988f793df4ce669297ba6496cd2238fd4183b1"
     }
   }
