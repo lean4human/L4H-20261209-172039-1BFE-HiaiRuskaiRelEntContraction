@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The k equal to one amplification supplies ordinary positivity. The formulation includes channels whose output algebra has a proper support projection.",
+      "clause": "channel",
+      "conclusion": "The predicate admits exactly the completely positive trace-preserving maps used in the equality question, including rectangular changes of matrix size.",
+      "definitions": "The block indices apply Φ to each d-by-d block of X and assemble the e-by-e output blocks. Positivity for all such amplifications is complete positivity.",
+      "dependencies": "The matrix abbreviation uses Fin d and complex scalars. The trace-preservation conjunct and blockwise positivity conjunct are independent parts of the channel predicate.",
+      "hypotheses": "The trace equation applies to every input matrix. Positive semidefiniteness of each amplified input is the premise for positive semidefiniteness of its image.",
+      "nonvacuity": "Identity channels witness the hypotheses when the dimensions agree. For any pair of positive dimensions a normalized state preparation following the trace is a CPT channel.",
+      "quantifiers": "Both dimensions range over positive natural numbers and each map is complex-linear. The auxiliary size ranges over every natural k, with k equal to zero imposing an automatic condition on empty matrices.",
+      "scope_and_credit": "Hiai and Ruskai define the channels in §2.1 for independent input and output sizes. Restricting to the CQ qubit family would omit channels in their §7.1 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the input state space contains one state, and the distinctness predicate makes the unaugmented ratio set empty.",
+      "clause": "states",
+      "conclusion": "The normalized pairs enumerate precisely the ratios from equal positive traces because scalar multiplication rescales H and S by the same factor in numerator and denominator.",
+      "definitions": "PosDef and trace equal to one express the full-rank density state constraints. Scalar normalization puts any positive, equal-trace pair from Eq. (1) in this same state space.",
+      "dependencies": "The trace normalization uses complex linearity and cancellation of the scalar log terms in each entropy difference. The paper uses the normalized form in Eq. (15).",
+      "hypotheses": "Trace preservation gives trace one for each output. Distinctness is imposed on the input pair only, and equal outputs are allowed.",
+      "nonvacuity": "For d at least two, the uniform diagonal density and the density obtained by moving 1/(2d) between its first two diagonal entries are a distinct positive definite pair.",
+      "quantifiers": "The ratio set ranges over all ordered pairs of trace-one positive definite matrices in the input algebra and excludes the diagonal.",
+      "scope_and_credit": "The paper's D_d is the positive definite state space. The proof obligation covers its ordered pairs, including pairs that do not commute.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the common kernel each spectral logarithm contributes zero. The resulting trace agrees with the trace of the compressed matrices.",
+      "clause": "entropy",
+      "conclusion": "The order of the log difference and the prefactor matches H(ρ,γ). Taking the real part represents the paper's real-valued trace.",
+      "definitions": "Continuous functional calculus at the real function Real.log gives the spectral natural logarithm on each positive eigenvalue. The trace of the product in H is real by Hermitian adjoints and cyclicity.",
+      "dependencies": "This clause uses spectral matrix logarithms, linearity and cyclicity of trace. The output support argument also uses positivity of the channel.",
+      "hypotheses": "The input pair is positive definite. The output pair is positive definite on a common support, so the spectral values used in the trace agree with the source definition there.",
+      "nonvacuity": "The input denominator H is strictly positive on distinct density states by the positivity statement in §2.3 and the x log x identification in Example 1.",
+      "quantifiers": "For each matrix dimension the same entropy expression is evaluated on an ordered pair, with the first argument multiplying the log difference.",
+      "scope_and_credit": "The underlying divergence is the standard quantum relative entropy in Eq. (1) and Example 1. Its ordering is retained before symmetrizing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a coincident output pair both terms vanish. Distinct input states make both terms strictly positive before taking their sum.",
+      "clause": "symmetrization",
+      "conclusion": "The second contraction coefficient is formed with the summed divergence in both numerator and denominator, which equals the source's H_BKM.",
+      "definitions": "The second term reverses ρ and γ. In the source Eq. (14) has normalization g''(1), which equals one for g(x) = x log x.",
+      "dependencies": "The construction reuses the same entropy with swapped arguments. Example 1 identifies the operator-convex function giving the symmetrization.",
+      "hypotheses": "Both divergence terms are well defined on a full-rank input pair and on a positive output pair with common support.",
+      "nonvacuity": "The input state perturbation in dimension at least two supplies admissible pairs for S as well as H, because the domains are identical.",
+      "quantifiers": "The lambda adds the two possible argument orders at the same matrix size n for either the input or output.",
+      "scope_and_credit": "Theorem 7.1 identifies the resulting coefficient with the BKM metric coefficient, and the authors separately leave equality with the standard entropy coefficient open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton augmentation gives value zero in input dimension one. The normalization includes channels with equal outputs and their zero quotients.",
+      "clause": "coefficient",
+      "conclusion": "The supremum is the paper's channel contraction coefficient. In a nonempty set, inserting zero does not change the supremum because every quotient is nonnegative.",
+      "definitions": "For each pair the image pair at dimension e goes in the numerator, and the original pair at dimension d goes in the denominator. The real supremum collects these quotients.",
+      "dependencies": "Nonnegativity and the upper bound follow from the relative entropy properties in §2.3. Summing the inequalities for the two argument orders gives the bound for S.",
+      "hypotheses": "The input denominators are strictly positive. Data processing bounds the numerator by the corresponding denominator for both choices of D.",
+      "nonvacuity": "For d at least two the set includes a quotient from a nonuniform diagonal input and the maximally mixed input. All admissible quotients are in the interval from zero to one.",
+      "quantifiers": "The set comprehension takes every distinct positive definite trace-one input pair. The outer proposition instantiates D with H and with S.",
+      "scope_and_credit": "Equation (16) gives the upper bound η_S ≤ η_H for the symmetrized coefficient, while the reviewed proposition asks for the full equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A channel preparing a fixed rank-one state when e is greater than one fits the domain. Both logarithms have zero extension to the orthogonal complement.",
+      "clause": "output-support",
+      "conclusion": "Using Real.log in the original output algebra and taking the trace agrees with applying the natural log and trace after compression to the common support.",
+      "definitions": "These bounds give the same kernel for Φ(Z) and Φ(I_d). The spectral calculi on the common support and its zero complement yield the compressed entropy trace.",
+      "dependencies": "The supporting argument uses order under positive linear maps and the spectral theorem. The finite matrix spectrum permits a function valued zero at its zero eigenvalue.",
+      "hypotheses": "Positive definiteness is required of input states. Complete positivity gives both output inequalities, and trace one ensures a nonzero support.",
+      "nonvacuity": "Channels with full output support and channels with proper support both exist. A pure-state preparation channel exhibits the latter for every output dimension above one.",
+      "quantifiers": "For every positive definite input Z, constants a and b can be chosen with 0 < a and aI_d ≤ Z ≤ bI_d. Positivity preserves these bounds under Φ.",
+      "scope_and_credit": "The support projection is the one specified by Hiai and Ruskai after Eq. (18). Zero extension is the Lean representation of the same output trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For e equal to one, trace preservation makes the images of any two states the same scalar one, so every admissible quotient and the augmented supremum are zero.",
+      "clause": "dimension-one",
+      "conclusion": "The two coefficients are both zero for d equal to one, so this extension gives a tautological equality in that dimension.",
+      "definitions": "A trace-one matrix in dimension one has its sole entry equal to one. Inserting zero makes the ratio set a singleton when no two inputs differ.",
+      "dependencies": "The empty case uses the explicit insert 0 before the real supremum. The single-element supremum gives zero without a convention for an empty real supremum.",
+      "hypotheses": "The positive-dimension constraints allow d equal to one, and the ratio conditions still demand two different positive definite input states.",
+      "nonvacuity": "The higher-dimensional comparison remains substantive because distinct states exist for every d greater than one. The dimension-one convention adds an automatic case.",
+      "quantifiers": "The universal statement includes d equal to one, and the same empty-ratio convention serves each output dimension and both D instantiations.",
+      "scope_and_credit": "The paper's distinct-pair formula leaves the empty-ratio edge case implicit. The frozen manuscript declares the value zero, which extends the nontrivial range without altering it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension-one convention gives a value for the degenerate case. Compressing output support by convention includes singular output states in the same comparison.",
+      "clause": "universal-equality",
+      "conclusion": "The target fixes the equality as the proposition. Eq. (16) supplies η_S ≤ η_H, leaving η_H ≤ η_S to prove for all channels or to disprove on one channel.",
+      "definitions": "The left coefficient uses the ordered standard entropy, and the right coefficient uses the sum with the reverse order. These are the two coefficients in the final paragraph of §7.1.",
+      "dependencies": "From Theorem 7.1 the BKM metric coefficient equals η_S. That identity transfers the introduction's restatement to the final paragraph's divergence equality.",
+      "hypotheses": "The only channel restrictions are complex linearity, complete positivity and trace preservation. The domains of the two suprema are the same.",
+      "nonvacuity": "Positive dimensions allow identity and state-preparation channels, and the input ratio sets are nonempty once d exceeds one.",
+      "quantifiers": "The target universally quantifies independent positive input and output dimensions and every CPT map between their full complex matrix algebras.",
+      "scope_and_credit": "The question is attributed to Fumio Hiai and Mary Beth Ruskai as posed in arXiv:1508.03551v1. Conjecture 6.3 concerns three metric values for a fixed qubit family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe33035b2ef569e0acf760cfe9656050593554316c0583573020f657c99fde94",
+  "repository": "lean4human/L4H-20261209-172039-1BFE-HiaiRuskaiRelEntContraction",
+  "reviewer_operation": "site-review-ZgrkRRUqKPfIoaRTP6W8QruBBx9rz18-d9JlasA4oBk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All mathematical clauses in the frozen statement and its assumptions have anchors in the frozen README and Target.lean. Equation (1) and §§2.1–2.4 fix the channel and ratio domains, Example 1 and §7.1 identify the two divergences, and the final paragraph of §7.1 supplies the universally quantified equality question. The output support and empty ratio convention are accounted for explicitly. The registered proposition includes both proof directions via a proof of the proposition or of its negation.",
+  "source_digest": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc",
+  "target_id": "proposition"
+}
