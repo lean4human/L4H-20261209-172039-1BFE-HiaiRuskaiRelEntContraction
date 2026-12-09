@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172039-1BFE-HiaiRuskaiRelEntContraction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Phi\\colon M_d(\\mathbb C)\\to M_e(\\mathbb C)$ be a completely positive trace-preserving map. Let $\\mathcal D_d$ be the set of positive definite matrices of trace one in $M_d(\\mathbb C)$. Define the standard quantum relative entropy and its symmetrization by\n$$\nH(\\rho,\\gamma)=\\operatorname{Tr}\\bigl[\\rho(\\log\\rho-\\log\\gamma)\\bigr],\n\\qquad\nS(\\rho,\\gamma)=H(\\rho,\\gamma)+H(\\gamma,\\rho).\n$$\nFor $D=H$ or $D=S$, define\n$$\n\\eta_D(\\Phi)=\\sup_{\\substack{\\rho,\\gamma\\in\\mathcal D_d\\\\ \\rho\\ne\\gamma}}\n\\frac{D(\\Phi(\\rho),\\Phi(\\gamma))}{D(\\rho,\\gamma)}.\n$$\nDoes\n$$\n\\eta_H(\\Phi)=\\eta_S(\\Phi)\n$$\nhold for every such $\\Phi$ in all finite input and output dimensions?",
+          "title": "Hiai–Ruskai’s contraction coefficient question for quantum relative entropy and its symmetrization",
+          "value": "Equality would identify the sharp contraction coefficient for standard quantum relative entropy with the one for the symmetrized divergence and, by Theorem 7.1, with the coefficient of the Bogoliubov–Kubo–Mori metric."
+        },
+        "zh": {
+          "statement": "设 $\\Phi\\colon M_d(\\mathbb C)\\to M_e(\\mathbb C)$ 为完全正且保迹的映射。记 $\\mathcal D_d$ 为 $M_d(\\mathbb C)$ 中迹为一的正定矩阵集合。定义标准量子相对熵及其对称化\n$$\nH(\\rho,\\gamma)=\\operatorname{Tr}\\bigl[\\rho(\\log\\rho-\\log\\gamma)\\bigr],\n\\qquad\nS(\\rho,\\gamma)=H(\\rho,\\gamma)+H(\\gamma,\\rho).\n$$\n对 $D=H$ 或 $D=S$，定义\n$$\n\\eta_D(\\Phi)=\\sup_{\\substack{\\rho,\\gamma\\in\\mathcal D_d\\\\ \\rho\\ne\\gamma}}\n\\frac{D(\\Phi(\\rho),\\Phi(\\gamma))}{D(\\rho,\\gamma)}.\n$$\n对任意有限输入维数和输出维数下的每个此类信道 $\\Phi$，是否都有\n$$\n\\eta_H(\\Phi)=\\eta_S(\\Phi)\n$$\n成立？",
+          "title": "Hiai–Ruskai 关于量子相对熵及其对称化的收缩系数等式问题",
+          "value": "若等式成立，标准量子相对熵与其对称散度具有同一最优收缩系数。由定理 7.1，该系数也等于 Bogoliubov–Kubo–Mori 度量的收缩系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fumio Hiai",
+          "Mary Beth Ruskai"
+        ],
+        "locator": "arXiv:1508.03551v1, §7.1, final paragraph, printed and PDF p. 21. See also §1, final paragraph, p. 4, and Eq. (1), p. 2.",
+        "path": "README.md",
+        "prior_credit": "Hiai and Ruskai give the inequality from the symmetrized to the standard relative entropy coefficient in Eq. (16) and §7.1. Their Theorem 7.1 identifies the symmetrized coefficient with the Bogoliubov–Kubo–Mori metric coefficient for every CPT map. Section 5.2 records equality for purely classical channels, and Theorem 6.1 gives equality for unital qubit channels. Section 7.1 leaves the general equality open in this version.",
+        "revision": "93ad262125b77113847988dc8567f6e9133061e9",
+        "sha256": "a7430a88d11e2969fb3625dfdea5617d534e8f82cd439705be0a7c38460c96dc"
+      },
+      "state": "preparing",
+      "target_digest": "fdc088afa4417691051f311b65988f793df4ce669297ba6496cd2238fd4183b1"
+    }
+  }
 }
